@@ -1,4 +1,4 @@
-from odoo import api, fields, models, _
+from odoo import fields, models
 
 
 class StockGuardAlert(models.Model):
@@ -16,6 +16,7 @@ class StockGuardAlert(models.Model):
     location_id = fields.Many2one("stock.location", string="Location", index=True)
     picking_id = fields.Many2one("stock.picking", string="Transfer")
     move_id = fields.Many2one("stock.move", string="Stock Move", index=True)
+    scan_run_id = fields.Many2one("stockguard.scan.run", string="Detected In", index=True, ondelete="set null")
     quantity = fields.Float(digits="Product Unit of Measure")
     risk_score = fields.Integer(default=0, required=True, tracking=True)
     explanation = fields.Text(required=True)
@@ -29,7 +30,10 @@ class StockGuardAlert(models.Model):
     company_id = fields.Many2one("res.company", default=lambda self: self.env.company, required=True, index=True)
     assigned_user_id = fields.Many2one("res.users", string="Assigned To", tracking=True)
 
-    _sql_constraints = [("stockguard_move_type_unique", "unique(move_id, alert_type)", "An alert of this type already exists for this stock move.")]
+    _sql_constraints = [
+        ("stockguard_move_type_unique", "unique(move_id, alert_type)",
+         "An alert of this type already exists for this stock move.")
+    ]
 
     def action_start_investigation(self):
         self.write({"state": "investigating"})
@@ -42,3 +46,6 @@ class StockGuardAlert(models.Model):
 
     def action_reopen(self):
         self.write({"state": "new"})
+
+    def action_assign_to_me(self):
+        self.write({"assigned_user_id": self.env.user.id})
