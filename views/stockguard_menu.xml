@@ -1,0 +1,5 @@
+<odoo>
+ <menuitem id="menu_stockguard_root" name="StockGuard" parent="stock.menu_warehouse_report" sequence="90" groups="stockguard_ai.group_stockguard_user"/>
+ <menuitem id="menu_stockguard_alerts" name="Inventory Alerts" parent="menu_stockguard_root" action="action_stockguard_alerts" sequence="10"/>
+ <menuitem id="menu_stockguard_scan" name="Run Inventory Scan" parent="menu_stockguard_root" action="action_stockguard_scan_wizard" sequence="20"/>
+</odoo>
