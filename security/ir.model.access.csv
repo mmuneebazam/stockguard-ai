@@ -2,3 +2,5 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_stockguard_alert_user,stockguard.alert user,model_stockguard_alert,stockguard_ai.group_stockguard_user,1,1,1,0
 access_stockguard_alert_manager,stockguard.alert manager,model_stockguard_alert,stockguard_ai.group_stockguard_manager,1,1,1,1
 access_stockguard_scan_wizard_user,stockguard.scan.wizard user,model_stockguard_scan_wizard,stockguard_ai.group_stockguard_user,1,1,1,1
+access_stockguard_scan_run_user,stockguard.scan.run user,model_stockguard_scan_run,stockguard_ai.group_stockguard_user,1,0,0,0
+access_stockguard_scan_run_manager,stockguard.scan.run manager,model_stockguard_scan_run,stockguard_ai.group_stockguard_manager,1,0,0,0
